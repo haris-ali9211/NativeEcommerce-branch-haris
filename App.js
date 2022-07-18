@@ -19,8 +19,17 @@ import { createMaterialBottomTabNavigator } from '@react-navigation/material-bot
 import { NavigationContainer } from '@react-navigation/native';
 import image2 from './Image/Apple-Airpods-Transparent-PNG.png'
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-function HomeScreen() {
+import SecondPage from './page/SecondPage'
+import Splitter from './page/Splitter'
+
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+
+const Tab = createMaterialBottomTabNavigator();
+
+
+function Home() {
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text>Home!</Text>
@@ -28,157 +37,188 @@ function HomeScreen() {
   );
 }
 
-function SettingsScreen() {
+function Favourites() {
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Settings!</Text>
+      <Text>Favourites!</Text>
     </View>
   );
 }
 
-function hello() {
+function Notification() {
+
+
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>hello!</Text>
+      <Text>Notification!</Text>
     </View>
   );
 }
 
-function world() {
+function Orders() {
+
+
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>world!</Text>
+      <Text>Orders!</Text>
     </View>
   );
 }
-
-const Tab = createMaterialBottomTabNavigator();
 
 const App = () => {
+
+
   return (
-    <View style={{ alignItems: "center" }}>
-      <TouchableOpacity>
-        <View style={{ flexDirection: "column", justifyContent: "center", borderWidth: 1, width: 190, height: 155, borderRadius: 12 }}>
+    <NavigationContainer>
+      <Tab.Navigator
+        initialRouteName='Home'
+        screenOptions={({ route }) => ({
+          tabBarIcon: ({ focused, color, size }) => {
+            let iconName;
+            let rn = route.name;
+            if (rn === 'Home') {
+              iconName = focused ? 'home' : 'home-outline';
+            }
+            else if (rn === 'Favourites') {
+              iconName = focused ? 'heart' : 'heart-outline';
+            }
+            else if (rn === 'Notification') {
+              iconName = focused ? 'bell' : 'bell-outline';
+            }
+            else if (rn === 'Orders') {
+              iconName = focused ? 'view-list' : 'view-list-outline';
+            }
+            return (
+              <MaterialCommunityIcons name={iconName} size={size} color='#5A56E9' />
+            )
+          },
+          headerShown: false,
+          tabBarHideOnKeyboard: true,
 
-          <View style={{ flexDirection: "row", justifyContent: "center" }}>
-            <Image style={{ width: 120, height: 110 }} source={image2} />
-          </View>
+        })}
 
-          <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
+      >
+        <Tab.Screen name="Home" component={Home} options={{
+          tabBarLabel: () => (
+            <Text style={{ color: "#5A56E9", fontSize: 12, flexDirection: "column" }}>Home</Text>
+          ),
+          tabBarStyle: {
 
-            <View style={{}}>
-              <Text style={{ fontSize: 17, color: "#5956E9", fontWeight: "bold" }}>
-                Dummy product
-              </Text>
-              <Text style={{ fontSize: 14, fontWeight: "bold" }}>Rs 399</Text>
-            </View>
+          }
+        }} />
+        <Tab.Screen name="Favourites" component={Favourites} options={{
+          tabBarLabel: () => (
+            <Text style={{ color: "#5A56E9", fontSize: 12 }}>Favourites</Text>
+          )
+        }} />
+        <Tab.Screen name="Notification" component={Notification} options={{
+          tabBarLabel: () => (
+            <Text style={{ color: "#5A56E9", fontSize: 12 }}>Notification</Text>
+          )
+        }} />
+        <Tab.Screen name="Orders" component={Orders} options={{
+          tabBarLabel: () => (
+            <Text style={{ color: "#5A56E9", fontSize: 12 }}>Orders</Text>
+          )
+        }} />
+      </Tab.Navigator>
 
-            <View style={{ justifyContent: "space-evenly", color: "red" }}>
-              <IconOcticons name="heart-fill" style={{ fontSize: 25, color: "red" }} />
-            </View>
-
-          </View>
-
-        </View>
-      </TouchableOpacity>
-
-    </View>
-
+    </NavigationContainer>
   )
 }
 
-const styles = StyleSheet.create({
-  bottom: {
-    // position: 'absolute',
-    bottom: 12,
-    paddingTop: 12,
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: 'space-around',
-    width: "100%",
-    borderTopWidth: 4,
-    borderTopColor: "#5956E9"
-  },
-  center: {
-    flexDirection: "column",
-    justifyContent: "center",
-    // alignItems: "center"
-  },
-  feature1: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    width: "45%",
-    height: 80,
-    borderWidth: 3,
-    borderColor: "#5956E9",
-    borderRadius: 16,
+// const styles = StyleSheet.create({
+//   bottom: {
+//     // position: 'absolute',
+//     bottom: 12,
+//     paddingTop: 12,
+//     flexDirection: "row",
+//     flexWrap: "wrap",
+//     justifyContent: 'space-around',
+//     width: "100%",
+//     borderTopWidth: 4,
+//     borderTopColor: "#5956E9"
+//   },
+//   center: {
+//     flexDirection: "column",
+//     justifyContent: "center",
+//     // alignItems: "center"
+//   },
+//   feature1: {
+//     flexDirection: "row",
+//     justifyContent: "space-around",
+//     width: "45%",
+//     height: 80,
+//     borderWidth: 3,
+//     borderColor: "#5956E9",
+//     borderRadius: 16,
 
-  },
-  feature2: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    width: "45%",
-    height: 80,
-    borderWidth: 3,
-    borderColor: "#5956E9",
-    borderRadius: 16
-  },
-  cardDesc: {
-    paddingHorizontal: 10
-  },
-  ProdCard: {
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    backgroundColor: 'white',
-    borderRadius: 8,
-    borderRadius: 10,
-    elevation: 20,
-    shadowColor: '#52006A',
-    width: 180,
-    height: 270,
+//   },
+//   feature2: {
+//     flexDirection: "row",
+//     justifyContent: "space-around",
+//     width: "45%",
+//     height: 80,
+//     borderWidth: 3,
+//     borderColor: "#5956E9",
+//     borderRadius: 16
+//   },
+//   cardDesc: {
+//     paddingHorizontal: 10
+//   },
+//   ProdCard: {
+//     alignItems: 'center',
+//     justifyContent: 'space-around',
+//     backgroundColor: 'white',
+//     borderRadius: 8,
+//     borderRadius: 10,
+//     elevation: 20,
+//     shadowColor: '#52006A',
+//     width: 180,
+//     height: 270,
 
-  },
-  imgContainer: {
-    borderBottomWidth: 1,
-    borderColor: '#ACACAC',
-    width: '90%',
-    alignItems: 'center'
-  },
-  cardImg: {
-    width: 120,
-    height: 120,
+//   },
+//   imgContainer: {
+//     borderBottomWidth: 1,
+//     borderColor: '#ACACAC',
+//     width: '90%',
+//     alignItems: 'center'
+//   },
+//   cardImg: {
+//     width: 120,
+//     height: 120,
 
-  },
-  cardTitle: {
-    fontWeight: '500',
-    fontSize: 15,
-    flexWrap: 'wrap',
-  },
-  cardPrice: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#8480C3',
-    marginTop: 5
-  },
-  ratingIcon: {
-    color: "#FFCC4C",
-    fontSize: 15,
-  },
-  rating: {
-    color: "#E3A500",
-  },
-  cardBotm: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 5,
-    marginBottom: 8
-  },
-  favIcon: {
-    color: '#FB2F53',
-    fontSize: 17,
-    fontWeight: '800',
-    marginTop: 1.5
-  }
-});
+//   },
+//   cardTitle: {
+//     fontWeight: '500',
+//     fontSize: 15,
+//     flexWrap: 'wrap',
+//   },
+//   cardPrice: {
+//     fontSize: 20,
+//     fontWeight: 'bold',
+//     color: '#8480C3',
+//     marginTop: 5
+//   },
+//   ratingIcon: {
+//     color: "#FFCC4C",
+//     fontSize: 15,
+//   },
+//   rating: {
+//     color: "#E3A500",
+//   },
+//   cardBotm: {
+//     flexDirection: 'row',
+//     justifyContent: 'space-between',
+//     marginTop: 5,
+//     marginBottom: 8
+//   },
+//   favIcon: {
+//     color: '#FB2F53',
+//     fontSize: 17,
+//     fontWeight: '800',
+//     marginTop: 1.5
+//   }
+// });
 
 export default App;
